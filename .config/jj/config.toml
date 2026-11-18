@@ -88,8 +88,6 @@ diff-editor = ":builtin"
 editor = "nano"
 
 [git]
-# (batch) sign commits only upon push
-sign-on-push = true
 # write an extra commit-header named `change-id`
 write-change-id-header = true
 
@@ -99,6 +97,7 @@ eol-conversion = "input"
 
 [revsets]
 bookmark-advance-to = 'closest_pushable(@)'
+git-sign-on-push = "~signed() & mine()"
 
 [revset-aliases]
 # https://github.com/jj-vcs/jj/discussions/6890
