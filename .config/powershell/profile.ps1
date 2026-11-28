@@ -880,6 +880,11 @@ if (Test-Command 'bat') {
 }
 
 if (Test-Command 'zoxide') {
+    # https://starship.rs/advanced-config/#change-window-title
+    function Invoke-Starship-PreCommand {
+        $host.ui.RawUI.WindowTitle = "$(Split-Path -Leaf (Get-Location))"
+    }
+
     # Requires zoxide v0.9.1+, and it should be placed after `starship` init
     Invoke-Expression (& { (zoxide init powershell | Out-String) })
     # Overwrite `cd` with `z`
