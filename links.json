@@ -49,6 +49,7 @@
   { "path": ".config/helix", "os": ["unix"] },
   { "path": ".config/pip/pip.conf", "source": ".config/pip/pip.ini", "replace": [".pip"], "os": ["unix"] },
   { "path": ".config/powershell/profile.ps1", "os": ["unix"] },
+  { "path": ".config/rex", "os": ["unix"] },
   { "path": ".config/zed", "os": ["unix"] },
   { "path": ".screenrc", "source": ".config/screen/screenrc", "os": ["unix"] },
   { "path": ".volta/hooks.json", "source": ".config/volta/hooks.json", "os": ["unix"] },
