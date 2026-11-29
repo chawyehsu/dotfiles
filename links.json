@@ -36,6 +36,7 @@
 
   { "path": ".config/git/config.local", "source": ".config/git/config.mac.conf", "os": ["macos"] },
   { "path": ".gnupg/gpg-agent.conf", "source": ".config/gnupg/gpg-agent.mac.conf", "os": ["macos"] },
+  { "path": ".local/bin/ln-pwsh", "os": ["macos"] },
   { "path": ".zprofile", "os": ["macos"] },
   { "path": ".zshrc", "os": ["macos"] },
 

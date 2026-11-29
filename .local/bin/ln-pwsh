@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Link PowerShell for Ghostty and Rex on macOS
+# See .config/ghostty/config
+set -euo pipefail
+
+if [[ "$(uname)" != "Darwin" ]]; then
+    exit 0
+fi
+
+brew_pwsh='/opt/homebrew/bin/pwsh'
+if [[ ! -x "$brew_pwsh" ]]; then
+    echo "PowerShell not found at $brew_pwsh"
+    exit 1
+fi
+
+# Ghostty
+ghostty_path='/Applications/Ghostty.app/Contents/MacOS'
+if [[ -d "$ghostty_path" ]]; then
+    pushd "$ghostty_path" > /dev/null
+    [ ! -e pwsh ] && ln -s "$brew_pwsh" pwsh
+    echo "Linked PowerShell in Ghostty"
+    popd > /dev/null
+fi
+
+# Rex. required to run inside the Rex app
+rex_path="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+if [[ -d "$rex_path" ]]; then
+    pushd "$rex_path" > /dev/null
+    [ ! -e pwsh ] && ln -s "$brew_pwsh" pwsh
+    echo "Linked PowerShell in Rex"
+    popd > /dev/null
+fi
