@@ -34,6 +34,8 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
 # Always display git dirty state
 export GIT_PS1_SHOWDIRTYSTATE=1
+# Skip system Git config
+export GIT_CONFIG_NOSYSTEM=1
 # Enable Node.js (chalk) color
 export FORCE_COLOR=1
 export PYTHONUTF8=1

@@ -530,6 +530,8 @@ $env:PYTHONUTF8 = '1'
 $env:FORCE_COLOR = 'true'
 # Show git dirty state
 $env:GIT_PS1_SHOWDIRTYSTATE = 1
+# Skip system Git config: avoids a gix git.exe spawn (~150ms) per prompt on Windows
+$env:GIT_CONFIG_NOSYSTEM = 1
 # PATH updates
 & {
     # macOS Homebrew
