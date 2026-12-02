@@ -3,7 +3,6 @@
 [user]
 name = "Chawye Hsu"
 email = "su+git@chawyehsu.com"
-key = "0F08DA819FFD7B2D519673B65AE5178B3E1624DA"
 
 [signing]
 behavior = "own"
