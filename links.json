@@ -72,6 +72,7 @@
   { "path": "$env:APPDATA/jj/config.toml", "source": ".config/jj/config.toml", "os": ["windows"] },
   { "path": "$env:APPDATA/jj/conf.d", "source": ".config/jj/conf.d", "os": ["windows"] },
   { "path": "$env:APPDATA/pip", "source": ".config/pip/pip.ini", "replace": [".pip"], "os": ["windows"] },
+  { "path": "$env:APPDATA/rex/init.lua", "source": ".config/rex/init.lua", "os": ["windows"] },
   { "path": "$env:APPDATA/vivid", "source": ".config/vivid", "os": ["windows"] },
   { "path": "$env:APPDATA/Zed", "source": ".config/zed", "os": ["windows"] },
   { "path": "$env:LOCALAPPDATA/Microsoft/Windows Terminal/settings.json", "source": "scoop/persist/windows-terminal/settings/settings.json", "os": ["windows"] },
