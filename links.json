@@ -20,6 +20,7 @@
   { "path": ".config/starship.toml" },
   { "path": ".gnupg/gpg.conf", "source": ".config/gnupg/gpg.conf" },
   { "path": ".config/opencode/opencode.jsonc" },
+  { "path": ".config/opencode/cli.json" },
   { "path": ".config/pnpm/rc" },
   { "path": ".rprofile", "source": ".config/r/.rprofile" },
   { "path": ".config/readline" },
