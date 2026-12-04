@@ -10,8 +10,9 @@
 # terminal emulators (like tmux, by default):
 #--italic-text=always
 
+# Since v0.27.0, bat warns when the default 'less' pager is missing (on Windows)
 # Uncomment the following line to disable automatic paging:
-#--paging=never
+--paging=never
 
 # Uncomment the following line if you are using less version >= 551 and want to
 # enable mouse scrolling support in `bat` when running inside tmux. This might
