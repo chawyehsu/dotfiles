@@ -1,7 +1,18 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "permissions": [
-    { "action": "external_directory", "resource": "*", "effect": "ask" }
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    // Cargo registry: same relative path on every OS.
+    { "action": "external_directory", "resource": "~/.cargo/registry/*", "effect": "allow" },
+    // OpenCode temp working dir: temp root differs per OS, so list each one.
+    // Windows: %LOCALAPPDATA%\Temp (%TEMP%)
+    { "action": "external_directory", "resource": "~/AppData/Local/Temp/opencode/*", "effect": "allow" },
+    // macOS: $TMPDIR is a /var/folders/.../T/ path
+    { "action": "external_directory", "resource": "{env:TMPDIR}/opencode/*", "effect": "allow" },
+    // Linux: /tmp by default
+    { "action": "external_directory", "resource": "/tmp/opencode/*", "effect": "allow" },
+    // Global agent skills (~ expands on every OS).
+    { "action": "external_directory", "resource": "~/.agents/*", "effect": "allow" }
   ],
   "experimental": {
     "todo": true
