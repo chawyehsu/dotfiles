@@ -6,9 +6,10 @@ change-ps1 = false
 
 [mirrors]
 "https://conda.anaconda.org/conda-forge" = [
-    "https://mirrors.cernet.edu.cn/anaconda/cloud/conda-forge",
-    "https://mirrors.sustech.edu.cn/anaconda/cloud/conda-forge",
-    "https://mirrors.ustc.edu.cn/anaconda/cloud/conda-forge"
+#    "https://mirrors.cernet.edu.cn/anaconda/cloud/conda-forge",
+#    "https://mirrors.sustech.edu.cn/anaconda/cloud/conda-forge",
+    "https://mirrors.ustc.edu.cn/anaconda/cloud/conda-forge",
+    "https://prefix.dev/conda-forge"
 ]
 
 [pypi-config]
