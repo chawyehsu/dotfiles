@@ -7,8 +7,9 @@
     // OpenCode temp working dir: temp root differs per OS, so list each one.
     // Windows: %LOCALAPPDATA%\Temp (%TEMP%)
     { "action": "external_directory", "resource": "~/AppData/Local/Temp/opencode/*", "effect": "allow" },
-    // macOS: $TMPDIR is a /var/folders/.../T/ path
+    // macOS: $TMPDIR is a /var/folders/.../T/ path and is a symlink to /private/var/folders/.../T/
     { "action": "external_directory", "resource": "{env:TMPDIR}/opencode/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "/private{env:TMPDIR}/opencode/*", "effect": "allow" },
     // Linux: /tmp by default
     { "action": "external_directory", "resource": "/tmp/opencode/*", "effect": "allow" },
     // Global agent skills (~ expands on every OS).
