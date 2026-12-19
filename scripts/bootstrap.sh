@@ -60,7 +60,10 @@ install_os_prerequisites() {
     case "$ID" in
       fedora)
         # `ncurses` for `clear` command
-        sudo dnf update -y && sudo dnf install -y ncurses gawk
+        sudo dnf update -y && sudo dnf install -y ncurses gawk pass
+        ;;
+      ubuntu|debian)
+        sudo apt update -y && sudo apt install -y pinentry-curses
         ;;
       *)
         echo "Unknown Linux distribution: $ID"
