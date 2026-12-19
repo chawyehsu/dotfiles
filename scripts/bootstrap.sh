@@ -95,7 +95,7 @@ if ! test_command git; then
   pixi global install git
 fi
 
-pixi global install go-ghq powershell bat git-credential-manager
+pixi global install go-ghq powershell bat git-credential-manager starship jujutsu jj-starship zoxide
 
 if ! [[ -d "$DOTFILES_DEST/.git" ]]; then
   # update ghq.root
