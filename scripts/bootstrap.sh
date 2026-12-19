@@ -59,11 +59,11 @@ install_os_prerequisites() {
     source /etc/os-release
     case "$ID" in
       fedora)
-        # `ncurses` for `clear` command
-        sudo dnf update -y && sudo dnf install -y ncurses gawk pass
+        # `ncurses` for `clear` command, `libicu` for `gcm`
+        sudo dnf update -y && sudo dnf install -y ncurses gawk pass libicu
         ;;
       ubuntu|debian)
-        sudo apt update -y && sudo apt install -y pinentry-curses
+        sudo apt update -y && sudo apt install -y pinentry-curses libicu-dev
         ;;
       *)
         echo "Unknown Linux distribution: $ID"
