@@ -1,5 +1,14 @@
 # Reference: https://pixi.sh/latest/reference/pixi_configuration/
-default-channels = ["https://prefix.dev/chawyehsu", "https://prefix.dev/conda-forge"]
+default-channels = ["chawyehsu", "conda-forge"]
+exclude-newer = { cutoff = "3d", exemptions = { powershell = "*" } }
 
 [shell]
 change-ps1 = false
+
+[mirrors]
+"https://conda.anaconda.org/chawyehsu" = [
+    "https://prefix.dev/chawyehsu"
+]
+"https://conda.anaconda.org/conda-forge" = [
+    "https://prefix.dev/conda-forge"
+]
