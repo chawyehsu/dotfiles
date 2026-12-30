@@ -93,7 +93,7 @@ function Backup-Item([String]$Path) {
         }
         $BackupPathParent = Split-Path $BackupPath -Parent
         New-Item -ItemType Directory -Path $BackupPathParent -Force | Out-Null
-        Copy-Item -Path $Path -Destination $BackupPath -Recurse -Container -Force
+        Copy-Item -Path $Path -Destination $BackupPath -Recurse -Container -Force -ErrorAction Stop
         # Dangerous operation here
         Remove-Item -Path $Path -Recurse -Force
     }
@@ -148,9 +148,11 @@ if (-not $AssumeYes) {
 }
 
 $BackupDir = Get-NormalizedPath $BackupDir
-if (-not (Test-Path $BackupDir)) {
-    New-Item -ItemType Directory -Path $BackupDir -Force | Out-Null
+if (Test-Path $BackupDir) {
+    Write-Host "Backup directory already exists: $BackupDir" -ForegroundColor Red
+    exit 1
 }
+New-Item -ItemType Directory -Path $BackupDir -Force | Out-Null
 
 # Load link definitions
 $LinksFile = Join-Path $SRCROOT 'links.json'
