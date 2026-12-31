@@ -1,6 +1,8 @@
 # reuse .bashrc settings
 [ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
 
+# save timestamp for `history`
+setopt EXTENDED_HISTORY
 # zle keybinds (zsh does not use readline)
 bindkey "^[A" history-search-backward
 bindkey "^[B" history-search-forward

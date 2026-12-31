@@ -27,6 +27,8 @@ shtype="bash"
 export LANG=en_US.UTF-8
 export TZ=UTC-8
 export EDITOR=nano
+# enable timestamp for `history` builtin
+export HISTTIMEFORMAT='%F %T '
 # XDG environment variables
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
