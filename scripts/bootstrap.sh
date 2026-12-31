@@ -28,14 +28,21 @@ check_disk_space() {
 }
 
 minimal_install() {
-  if ! test_command git; then
-    echo "git is required for minimal mode but was not found." >&2
-    exit 1
-  fi
+  # bash, git and jq are required for minimal mode
+  for command in bash git jq; do
+    if ! test_command "$command"; then
+      echo "$command is required for minimal mode but was not found." >&2
+      exit 1
+    fi
+  done
 
   if ! [[ -d "$DOTFILES_DEST/.git" ]]; then
     mkdir -p "$(dirname "$DOTFILES_DEST")"
     git clone "$DOTFILES_REPO_URL" "$DOTFILES_DEST"
+
+    pushd "$DOTFILES_DEST"
+    bash install.sh --assume-yes
+    popd
   fi
 }
 
@@ -58,6 +65,14 @@ install_os_prerequisites() {
     # shellcheck disable=SC1091
     source /etc/os-release
     case "$ID" in
+      alpine)
+        # check doas command availability
+        if ! test_command doas; then
+          echo "doas is required to install prerequisites but was not found." >&2
+          exit 1
+        fi
+        doas apk update && doas apk add bash git jq
+        ;;
       fedora)
         # `ncurses` for `clear` command, `libicu` for `gcm`
         sudo dnf update -y && sudo dnf install -y ncurses gawk pass libicu
