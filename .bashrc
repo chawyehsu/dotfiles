@@ -137,6 +137,7 @@ if [ -x "$(command -v brew)" ]; then
   # less aggressive checks and upgrades on dependents
   export HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
   export HOMEBREW_NO_ANALYTICS=1
+  export HOMEBREW_NO_ENV_HINTS=1
 fi
 # Domestic-specific
 if [ ! -f "$XDG_CACHE_HOME/.nodomestic" ]; then
