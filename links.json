@@ -24,6 +24,7 @@
   { "path": ".config/pnpm/rc" },
   { "path": ".rprofile", "source": ".config/r/.rprofile" },
   { "path": ".config/readline" },
+  { "path": ".config/rattler-build/config.toml" },
   { "path": ".config/tig/config" },
   { "path": ".config/tmux", "replace": [".tmux.conf"] },
   { "path": ".config/vivid", "replace": [".dir_colors"] },
